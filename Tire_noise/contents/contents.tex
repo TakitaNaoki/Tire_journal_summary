@@ -1,0 +1,556 @@
+\graphicspath{{contents/}}
+
+\section{はじめに}
+
+走行中の自動車から放射される車外騒音は, 主に次の2成分に分けられる\cite{imagine2007,vanblokland2009}.
+
+\begin{enumerate}
+  \item タイヤと路面の相互作用によって発生するrolling noise.
+  \item エンジン, 吸気系, 排気系, 変速機及び冷却系などから発生するpropulsion noise.
+\end{enumerate}
+
+IMAGINE道路車両騒音モデルでは, 空力騒音をrolling noiseに含めている\cite{imagine2007}.
+これは, coast-by測定からタイヤ, 路面騒音と空力騒音を完全に分離することが困難であるためである.
+ただし, 同報告書では空力騒音が重要になるのは主として非常に高い速度域であるとされている.
+したがって, 一般的な市街地及び通常の道路交通速度におけるrolling noiseは, 実質的にタイヤ, 路面騒音を表すものと考えられる.
+
+本節では, 自動車騒音の中でタイヤ, 路面騒音が支配的となる理由を, 音響エネルギー, 速度依存性, 交差速度及び実測結果の観点から論理的かつ定量的に整理する.
+
+\section{自動車騒音のエネルギー合成}
+
+rolling noiseのA特性音響パワーレベルを$L_{W,R}$, propulsion noiseのA特性音響パワーレベルを$L_{W,P}$とする.
+両者は互いに非干渉な音源とみなされるため, 総音響パワーレベル$L_{W,\mathrm{tot}}$はデシベル値の単純な算術和ではなく, 音響エネルギーの和として次式で与えられる.
+
+\begin{equation}
+L_{W,\mathrm{tot}}
+=
+10\log_{10}
+\left(
+10^{L_{W,R}/10}
++
+10^{L_{W,P}/10}
+\right).
+\label{eq:total}
+\end{equation}
+
+rolling noiseとpropulsion noiseのレベル差を,
+
+\begin{equation}
+\Delta L
+=
+L_{W,R}-L_{W,P}
+\label{eq:delta}
+\end{equation}
+
+とすると, 総音響パワーに対するrolling noiseのエネルギー寄与率$\eta_R$は,
+
+\begin{equation}
+\eta_R
+=
+\frac{10^{L_{W,R}/10}}
+{10^{L_{W,R}/10}+10^{L_{W,P}/10}}
+=
+\frac{10^{\Delta L/10}}
+{1+10^{\Delta L/10}}
+\label{eq:contribution}
+\end{equation}
+
+となる.
+
+式\eqref{eq:contribution}から得られるレベル差とエネルギー寄与率の関係を表\ref{tab:contribution}に示す.
+
+\begin{table}[htbp]
+  \centering
+  \caption{rolling noiseとpropulsion noiseのレベル差とエネルギー寄与率}
+  \label{tab:contribution}
+  \begin{tabular}{ccc}
+    \toprule
+    $\Delta L$ &
+    $W_R/W_P$ &
+    $\eta_R$ \\
+    \midrule
+    \SI{0}{dB}  & $1.00$ & $50.0\%$ \\
+    \SI{1}{dB}  & $1.26$ & $55.7\%$ \\
+    \SI{3}{dB}  & $2.00$ & $66.6\%$ \\
+    \SI{5}{dB}  & $3.16$ & $76.0\%$ \\
+    \SI{6}{dB}  & $3.98$ & $79.9\%$ \\
+    \SI{10}{dB} & $10.0$ & $90.9\%$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+したがって, $L_{W,R}=L_{W,P}$となる交差速度では, rolling noiseの寄与率は$50\%$である.
+それより高い速度で$L_{W,R}>L_{W,P}$となれば, rolling noiseが総騒音エネルギーの過半数を占めるため, 自動車騒音の支配的成分であると定義できる.
+
+また, 交差速度では,
+
+\begin{equation}
+L_{W,\mathrm{tot}}
+=
+L_{W,R}+10\log_{10}2
+=
+L_{W,R}+\SI{3.01}{dB}
+\end{equation}
+
+となる.
+したがって, 総騒音レベルとrolling noiseの差が\SI{3}{dB}未満であれば, rolling noiseのエネルギー寄与率は$50\%$を超えている.
+
+\section{速度依存性によるタイヤ, 路面騒音の増加}
+
+\subsection{IMAGINEモデルの定式化}
+
+IMAGINEモデルでは, rolling noiseとpropulsion noiseの音響パワーレベルを, 車速$v$の関数として別々にモデル化している\cite{imagine2007}.
+
+rolling noiseは,
+
+\begin{equation}
+L_{W,R,i,m}
+=
+A_{R,i,m}
++
+B_{R,i,m}
+\log_{10}
+\left(
+\frac{v}{v_{\mathrm{ref}}}
+\right)
+\label{eq:rolling}
+\end{equation}
+
+で表される.
+
+一方, propulsion noiseは,
+
+\begin{equation}
+L_{W,P,i,m}
+=
+A_{P,i,m}
++
+B_{P,i,m}
+\left(
+\frac{v-v_{\mathrm{ref}}}{v_{\mathrm{ref}}}
+\right)
+\label{eq:propulsion}
+\end{equation}
+
+で表される.
+
+ここで,
+
+\begin{align}
+v_{\mathrm{ref}} &= \SI{70}{km/h}, \\
+i &= \text{1/3オクターブバンド番号}, \\
+m &= \text{車両カテゴリー番号}
+\end{align}
+
+である.
+
+さらに, 加速時にはpropulsion noiseに対して,
+
+\begin{equation}
+\Delta L_{W,P,\mathrm{acc},i,m}
+=
+C_{P,i,m}a
+\label{eq:acceleration}
+\end{equation}
+
+という補正が加えられる.
+ここで$a$は車両加速度である.
+
+\subsection{タイヤ, 路面騒音の速度依存性}
+
+タイヤ, 路面騒音は, 次のような複数の発生機構によって生じる.
+
+\begin{itemize}
+  \item 路面凹凸によるタイヤ構造の振動.
+  \item トレッドブロックと路面の衝突.
+  \item 接地部への空気の流入及び流出によるair pumping.
+  \item タイヤと路面の間で生じるhorn effect.
+  \item トレッド溝及び接地部における音響共鳴.
+\end{itemize}
+
+これらの発生機構は車速の増加に伴って強くなる.
+特に, van Blokland and Peetersは, \SI{1500}{Hz}以上の高周波領域における空気力学的なタイヤ, 路面騒音について, 速度指数が概ね$4$から$6$になると報告している\cite{vanblokland2009}.
+
+音響パワー$W_R$が速度$v$の$n$乗に比例すると仮定すると,
+
+\begin{equation}
+W_R \propto v^n
+\end{equation}
+
+であり, その音響パワーレベルは,
+
+\begin{equation}
+L_{W,R}
+=
+10\log_{10}W_R
+=
+C+10n\log_{10}v
+\end{equation}
+
+となる.
+したがって, 速度指数$n$が$4$から$6$の場合, 車速が2倍になることによるレベル上昇は,
+
+\begin{equation}
+\Delta L_{W,R}
+=
+10n\log_{10}2
+\end{equation}
+
+より,
+
+\begin{align}
+n=4 &: \quad \Delta L_{W,R}\simeq\SI{12.0}{dB}, \\
+n=6 &: \quad \Delta L_{W,R}\simeq\SI{18.1}{dB}
+\end{align}
+
+となる.
+
+実際のA特性総合タイヤ, 路面騒音は, 全周波数帯域のエネルギー和であるため, 必ずしもこの上昇量と一致しない.
+しかし, 高周波のタイヤ, 路面騒音が車速に対して非常に強い依存性を持つことを示している.
+
+一方, propulsion noiseはエンジン回転数, ギア選択, エンジン負荷及び加速度に依存する.
+定常走行では変速操作によってエンジン回転数が一定の範囲に保たれるため, 車速の上昇に対してpropulsion noiseが常に急激に増加するわけではない.
+この速度依存性の違いにより, 低速ではpropulsion noiseが支配的であっても, ある速度以上ではrolling noiseがpropulsion noiseを上回る.
+
+\section{交差速度による定量的評価}
+
+IMAGINE Deliverable 11のSection 4.2及びFigure 25では, rolling noiseとpropulsion noiseが等しくなるbreak-even pointが車両カテゴリー別に示されている\cite{imagine2007}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{IMAGINEモデルにおけるrolling noiseとpropulsion noiseの交差速度}
+  \label{tab:crossover}
+  \begin{tabular}{clc}
+    \toprule
+    Category & 車両の種類 & 交差速度 \\
+    \midrule
+    1 &
+    乗用車, 小型バン, SUV等 &
+    約\SI{30}{km/h} \\
+    2 &
+    2軸の中型重量車, バス, 中型トラック等 &
+    約\SI{100}{km/h} \\
+    3 &
+    3軸以上の大型トラック, 大型バス等 &
+    約\SI{70}{km/h} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+van Blokland and PeetersのInter-Noise 2009論文では, Category 1の交差速度を約\SI{30}{km/h}, Category 3の交差速度を約\SI{75}{km/h}としている\cite{vanblokland2009}.
+Category 3について, IMAGINE報告書の約\SI{70}{km/h}とInter-Noise 2009論文の約\SI{75}{km/h}にはわずかな差があるが, これはグラフからの読み取り及び数値の丸めによる範囲と考えられる.
+
+Category 1の乗用車では,
+
+\begin{equation}
+v \simeq \SI{30}{km/h}
+\quad \Longrightarrow \quad
+L_{W,R}=L_{W,P}
+\end{equation}
+
+であるため, この時点でrolling noiseのエネルギー寄与率は$50\%$である.
+
+さらに,
+
+\begin{equation}
+v>\SI{30}{km/h}
+\quad \Longrightarrow \quad
+L_{W,R}>L_{W,P}
+\end{equation}
+
+となるため, 一般的な乗用車では約\SI{30}{km/h}以上でタイヤ, 路面騒音が総車両騒音の支配的成分になる.
+
+Category 2の交差速度がCategory 3より高い理由は, Category 2とCategory 3で駆動系騒音の差が比較的小さい一方, Category 2は車軸数及びタイヤ数が少なく, rolling noiseがCategory 3より小さいためである\cite{imagine2007}.
+したがって, 大型車では単純に車体重量だけでなく, 車軸数, タイヤ数及び駆動系騒音の相対関係によって交差速度が決まる.
+
+\section{他の研究による定量的裏付け}
+
+\subsection{Sandbergによる車両実測}
+
+Sandbergは, coast-by測定を主としてタイヤ, 路面騒音, cruise-by測定を車両総騒音として比較した\cite{sandberg2001}.
+
+乗用車Volvo S40の測定では, 定常走行時に1速を除くほぼすべての速度及びギアにおいて, coast-by騒音と総車両騒音との差が\SI{3}{dB}未満であった.
+2つの非干渉音源が同じ音響パワーを持つ場合, 総レベルは各音源より\SI{3}{dB}高くなる.
+したがって, 総車両騒音とcoast-by騒音との差が\SI{3}{dB}未満であることは, タイヤ, 路面騒音が駆動系騒音より大きいことを意味する.
+
+同研究の大型トラックでは,
+
+\begin{itemize}
+  \item 定常走行時には約\SI{40}{km/h}以上.
+  \item 加速走行時には約\SI{50}{km/h}以上.
+\end{itemize}
+
+でタイヤ, 路面騒音が駆動系騒音を上回った\cite{sandberg2001}.
+
+この結果は, IMAGINEモデルより低い交差速度を示している.
+ただし, Sandbergの結果は代表的な個別車両に基づくのに対して, IMAGINEモデルは欧州平均車両群を対象としている.
+そのため, 一般的な環境騒音評価では, 乗用車について約\SIrange{30}{40}{km/h}, 大型車について約\SIrange{70}{80}{km/h}を保守的な交差速度として扱うことが妥当である.
+
+\subsection{文献レビューにおける寄与率}
+
+Liらのレビューでは, タイヤ, 路面騒音が支配的となる速度について,
+
+\begin{itemize}
+  \item 乗用車では約\SI{40}{km/h}以上.
+  \item トラックでは約\SI{70}{km/h}以上.
+\end{itemize}
+
+と整理されている\cite{li2018}.
+
+また, 通常の高速道路速度である約\SIrange{70}{80}{km/h}以上では, タイヤ, 路面騒音が全車両騒音の$80\%$から$90\%$を占める場合があると報告されている\cite{li2018}.
+
+タイヤ, 路面騒音の寄与率が$80\%$の場合,
+
+\begin{equation}
+\frac{W_R}{W_R+W_P}=0.8
+\end{equation}
+
+より,
+
+\begin{equation}
+\frac{W_R}{W_P}
+=
+\frac{0.8}{0.2}
+=
+4
+\end{equation}
+
+である.
+このとき, rolling noiseとpropulsion noiseのレベル差は,
+
+\begin{equation}
+\Delta L
+=
+10\log_{10}4
+\simeq
+\SI{6.0}{dB}
+\end{equation}
+
+となる.
+
+同様に, 寄与率が$90\%$の場合,
+
+\begin{equation}
+\frac{W_R}{W_P}
+=
+\frac{0.9}{0.1}
+=
+9
+\end{equation}
+
+であり,
+
+\begin{equation}
+\Delta L
+=
+10\log_{10}9
+\simeq
+\SI{9.5}{dB}
+\end{equation}
+
+となる.
+
+したがって, 高速走行時にはタイヤ, 路面騒音が単に駆動系騒音をわずかに上回るのではなく, 音響エネルギーで約$4$倍から$9$倍, レベル差で約\SIrange{6.0}{9.5}{dB}大きくなる場合がある.
+
+\subsection{都市走行における音響エネルギー寄与率}
+
+Peetersらは, 乗用車, バン及び小型トラック等に車載計測装置を取り付け, タイヤ付近, エンジン付近及び排気系付近の騒音と車両状態を同時に測定した\cite{peeters2023}.
+
+約\SI{20}{km}の都市走行コースにおける測定では,
+
+\begin{itemize}
+  \item 乗用車では約\SI{20}{km/h}の時点でrolling noiseがpowertrain noiseを上回った.
+  \item 都市走行コース全体で放射された音響エネルギーの約$95\%$がタイヤ, 路面騒音であった.
+\end{itemize}
+
+と報告されている\cite{peeters2023}.
+
+タイヤ, 路面騒音のエネルギー寄与率を$\eta_R=0.95$とすると,
+
+\begin{equation}
+\frac{W_R}{W_P}
+=
+\frac{0.95}{0.05}
+=
+19
+\end{equation}
+
+である.
+これをレベル差に変換すると,
+
+\begin{equation}
+\Delta L
+=
+10\log_{10}19
+\simeq
+\SI{12.8}{dB}
+\end{equation}
+
+となる.
+
+したがって, この都市走行コース全体で時間積分した場合, タイヤ, 路面騒音の音響エネルギーは, 駆動系等の騒音エネルギーの約$19$倍であったと解釈できる.
+
+ただし, この$95\%$という値は都市走行コース全体の時間積分値であり, 走行中のあらゆる瞬間にタイヤ, 路面騒音が\SI{12.8}{dB}大きいことを意味しない.
+発進時, 急加速時及び低いギアでの走行時には, propulsion noiseが一時的に増加する.
+
+\section{モデルの実験的根拠と不確かさ}
+
+IMAGINEモデルの総音響放射量は, 英国, イタリア, オランダ, スウェーデン, デンマーク, ポーランド及びギリシャにおける6,000台以上の車両通過測定に基づいている\cite{imagine2007}.
+
+乗用車のrolling noiseについては, Sperenberg試験路において,
+
+\begin{itemize}
+  \item 42種類のアスファルト及びコンクリート路面.
+  \item 2台の試験車両.
+  \item 各車両について8種類のタイヤ.
+  \item 複数の速度条件.
+\end{itemize}
+
+を用いた測定結果が使用された.
+
+大型車のrolling noiseについては,
+
+\begin{itemize}
+  \item 15種類のトラック用タイヤ.
+  \item 12種類のアスファルト路面.
+  \item \SIrange{45}{95}{km/h}の速度範囲.
+  \item 操舵輪用タイヤ, 駆動輪用タイヤ及びトレーラー用タイヤ.
+  \item 新品タイヤ及び人工的に摩耗させたタイヤ.
+\end{itemize}
+
+による測定が使用された\cite{imagine2007}.
+
+さらに, モデルはオランダ, ポーランド, イタリア及び英国の路側測定によって検証されている.
+各測定地点のデータ数は少なくとも150台であり, \SI{70}{km/h}におけるA特性総合レベルの拡張不確かさは約\SIrange{0.5}{0.6}{dB}と推定されている\cite{imagine2007}.
+
+ただし, この不確かさは総騒音レベルに対する値である.
+rolling noiseとpropulsion noiseの分離については, 大量の一般車両を対象として直接測定することが難しく, 試験路測定, coast-by測定, 車載測定及び限定された車両の駆動系測定を組み合わせて決定されている.
+そのため, 交差速度は厳密な単一値ではなく, 車両及び走行条件に応じた一定の範囲を持つと解釈すべきである.
+
+\section{適用条件と例外}
+
+IMAGINEモデルの基準条件は次の通りである\cite{imagine2007}.
+
+\begin{itemize}
+  \item 一定速度.
+  \item 平坦路.
+  \item 気温\SI{20}{\degreeCelsius}.
+  \item 乾燥路面.
+  \item DAC 0/11とSMA 0/11を混合した仮想基準路面.
+  \item 欧州平均の車両群.
+  \item Category 1の平均タイヤ幅\SI{187}{mm}.
+  \item Category 1のディーゼル車比率$19\%$.
+  \item Category 1の配送用バン比率$10.5\%$.
+\end{itemize}
+
+したがって, 約\SI{30}{km/h}という乗用車の交差速度は, 平坦な乾燥路を一定速度で走行する平均的な欧州車両に対する値である.
+
+一方, 次の条件ではpropulsion noiseが増加し, 交差速度が高くなる可能性がある.
+
+\begin{itemize}
+  \item 発進及び急加速.
+  \item 登坂.
+  \item 低いギアでの高回転走行.
+  \item 大型車の低速走行.
+  \item 冷却ファンの高負荷運転.
+  \item 不正改造された排気系.
+\end{itemize}
+
+例えば, IMAGINE報告書の大型車発進試験では, 一部の車両について加速度$1\,\mathrm{m/s^2}$当たり約\SIrange{7}{8}{dB}のpropulsion noise増加が確認されている\cite{imagine2007}.
+したがって, 発進直後の大型車では, 低速であっても駆動系騒音が強く支配する.
+
+また, 路面はrolling noiseに大きく影響する.
+同一車両及び同一速度であっても, 路面の違いによって通過騒音に\SI{15}{dB}以上の差が生じる場合がある\cite{imagine2007}.
+IMAGINE報告書に示された\SI{70}{km/h}でのA特性路面補正値の例は,
+
+\begin{itemize}
+  \item 表面処理路面で約$+\SI{3.4}{dB}$.
+  \item 2層排水性舗装で約$-\SI{4.6}{dB}$.
+\end{itemize}
+
+である.
+
+この差は約\SI{8}{dB}に相当するため, タイヤ, 路面騒音の絶対値及び交差速度は路面種類によって変化する.
+それにもかかわらず, 通常の密粒度舗装を走行する乗用車では, 約\SIrange{30}{40}{km/h}以上でタイヤ, 路面騒音が支配的になるという複数研究の結論は概ね一致している.
+
+\section{総合的考察}
+
+以上の結果から, タイヤ, 路面騒音が自動車騒音の中で支配的となる論理は, 次のように整理できる.
+
+\begin{enumerate}
+  \item 自動車の主要な車外騒音源は, rolling noiseとpropulsion noiseである.
+  \item 低速域では, エンジン及び吸排気系等のpropulsion noiseが相対的に大きい.
+  \item 車速が上昇すると, タイヤ振動, air pumping及びhorn effect等が増大し, rolling noiseが速度に対して強く増加する.
+  \item 定常走行では, 変速によってエンジン回転数が一定範囲に保たれるため, propulsion noiseの増加はrolling noiseほど大きくない.
+  \item その結果, 平均的な乗用車では約\SI{30}{km/h}で両者の音響パワーが等しくなり, それ以上ではrolling noiseのエネルギー寄与率が$50\%$を超える.
+  \item 約\SIrange{70}{80}{km/h}以上では, タイヤ, 路面騒音の寄与率が$80\%$から$90\%$に達する場合があり, これは駆動系騒音の約$4$倍から$9$倍の音響エネルギーに相当する.
+  \item 都市走行コース全体の時間積分では, タイヤ, 路面騒音が総放射音響エネルギーの約$95\%$を占めた測定例があり, これはその他の騒音の約$19$倍の音響エネルギーに相当する.
+\end{enumerate}
+
+\section{結論}
+
+平坦な乾燥路を通常の一定速度で走行する乗用車では, rolling noiseとpropulsion noiseの交差速度は約\SIrange{30}{40}{km/h}である.
+この速度以上ではタイヤ, 路面騒音のエネルギー寄与率が$50\%$を超えるため, タイヤ, 路面騒音が自動車騒音の支配的成分となる.
+
+さらに, 約\SIrange{70}{80}{km/h}以上の走行では, タイヤ, 路面騒音が総車両騒音エネルギーの$80\%$から$90\%$を占める場合がある.
+これは, タイヤ, 路面騒音が駆動系騒音より約\SIrange{6.0}{9.5}{dB}大きく, 音響エネルギーでは約$4$倍から$9$倍であることを意味する.
+
+都市走行を時間積分した実測例では, タイヤ, 路面騒音の寄与率が約$95\%$に達しており, その他の騒音に対する音響エネルギー比は約$19$倍, レベル差は約\SI{12.8}{dB}である.
+
+ただし, 大型車, 急加速, 登坂及び低いギアでの高回転走行ではpropulsion noiseが増加する.
+特に大型車の交差速度は, 車両カテゴリーによって約\SIrange{70}{100}{km/h}となる.
+したがって, タイヤ, 路面騒音が支配的であるという結論は, 主として一般的な乗用車の定常走行及び中高速走行に対して成立する.
+
+以上より, 自動車騒音対策では, エンジン及び排気系の低騒音化だけでなく, タイヤ, トレッドパターン, タイヤ幅, 路面テクスチャ及び舗装の吸音特性を対象とした対策が重要である.
+特に, 一般道路及び高速道路の主要な走行速度域ではタイヤ, 路面騒音が総騒音を支配するため, 低騒音タイヤ及び低騒音舗装が道路交通騒音低減の中心的手段となる.
+
+\begin{thebibliography}{99}
+
+\bibitem{imagine2007}
+B. Peeters and G. J. van Blokland,
+``The Noise Emission Model for European Road Traffic,''
+Deliverable 11 of the IMAGINE Project,
+Report No. IMA55TR-060821-MP10,
+M+P Consulting Engineers,
+2007.
+
+\bibitem{vanblokland2009}
+G. J. van Blokland and B. Peeters,
+``Modeling the Noise Emission of Road Vehicles and Results of Recent Experiments,''
+Proceedings of Inter-Noise 2009,
+2009.
+
+\bibitem{sandberg2001}
+U. Sandberg,
+``Tyre/Road Noise, Myths and Realities,''
+Proceedings of Inter-Noise 2001,
+The Hague,
+2001.
+
+\bibitem{li2018}
+T. Li,
+X. Huang and X. Wang,
+``Literature Review of Tire-Pavement Interaction Noise and Reduction Approaches,''
+Journal of Vibroengineering,
+2018.
+
+\bibitem{peeters2023}
+B. Peeters,
+R. van Loon and G. J. van Blokland,
+``40 Years Investigating Tyre/Road Noise at M+P,''
+Proceedings of the 10th Convention of the European Acoustics Association,
+Forum Acusticum 2023,
+Turin,
+2023.
+
+\bibitem{bekke}
+D. Bekke,
+Y. Wijnant,
+T. Weegerink and A. de Boer,
+``Tire-Road Noise, An Experimental Study of Tire and Road Design Parameters,''
+University of Twente and Apollo Tyres Global R\&D.
+
+\end{thebibliography}
+
+\end{document}
+

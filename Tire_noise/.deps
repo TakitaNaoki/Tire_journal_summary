@@ -1,0 +1,19 @@
+Tire_noise.dvi: \
+	cleveref.tex\
+	contents/contents.tex\
+	Makefile\
+	siunitx.tex\
+	target.mk\
+	template.tex\
+	Tire_noise.tex\
+	.files
+
+Tire_noise-draft.dvi: \
+	cleveref.tex\
+	contents/contents.tex\
+	Makefile\
+	siunitx.tex\
+	target.mk\
+	template.tex\
+	Tire_noise.tex\
+	.files
